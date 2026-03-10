@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>展厅风格企业文化墙设计提示词生成器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #1a1a1a;
+      --primary-light: #404040;
+      --primary-dark: #000000;
+      --accent: #0066cc;
+      --success: #40a9ff;
+      --warning: #ff8800;
+      --danger: #ff4444;
+      --bg-dark: #0f0f0f;
+      --bg-card: #1a1a1a;
+      --bg-item: #242424;
+      --text-primary: #ffffff;
+      --text-secondary: #b3b3b3;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "思源黑体", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      padding: 20px 0 100px;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(0, 102, 204, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+
+    .header h1 {
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #00d9ff 0%, #0066cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .header .feature-badge {
+      display: inline-block;
+      background: rgba(0, 102, 204, 0.15);
+      border: 1px solid rgba(0, 102, 204, 0.35);
+      color: #0066cc;
+      padding: 6px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .input-section {
+      max-width: 920px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+    }
+
+    .input-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 102, 204, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .input-wrap:hover {
+      border-color: rgba(0, 102, 204, 0.3);
+      box-shadow: 0 12px 48px rgba(0, 102, 204, 0.2);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-box,
+    .input-textarea {
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .input-box:focus,
+    .input-textarea:focus {
+      outline: none;
+      border-color: rgba(0, 102, 204, 0.5);
+      background: rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.1);
+    }
+
+    .input-textarea {
+      min-height: 120px;
+      resize: vertical;
+      max-height: 300px;
+      line-height: 1.6;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
+      color: white;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0, 102, 204, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 102, 204, 0.4);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 102, 204, 0.15);
+      color: #0066cc;
+      border: 1px solid rgba(0, 102, 204, 0.35);
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 102, 204, 0.25);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .result-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    .result-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #00d9ff 0%, #0066cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-count {
+      background: rgba(0, 102, 204, 0.15);
+      border: 1px solid rgba(0, 102, 204, 0.35);
+      color: #0066cc;
+      padding: 6px 16px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-item {
+      background: var(--bg-item);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #0066cc, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .result-item:hover {
+      border-color: rgba(0, 102, 204, 0.3);
+      background: rgba(0, 102, 204, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
+    }
+
+    .result-item:hover::before {
+      opacity: 1;
+    }
+
+    .result-number {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0099ff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow-wrap: break-word;
+      min-height: 140px;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 2px;
+      cursor: text;
+      user-select: text;
+      transition: all 0.3s;
+    }
+
+    .result-text:hover {
+      background: rgba(0, 102, 204, 0.1);
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      justify-self: end;
+      margin-top: 8px;
+    }
+
+    .btn-copy,
+    .btn-delete {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      background: rgba(0, 102, 204, 0.1);
+      color: #0066cc;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-copy:hover {
+      background: rgba(0, 102, 204, 0.2);
+      border-color: rgba(0, 102, 204, 0.5);
+    }
+
+    .btn-copy.copied {
+      background: rgba(64, 169, 255, 0.2);
+      color: #40a9ff;
+      border-color: rgba(64, 169, 255, 0.4);
+    }
+
+    .btn-delete {
+      background: rgba(255, 68, 68, 0.1);
+      color: #ff4444;
+      border-color: rgba(255, 68, 68, 0.2);
+    }
+
+    .btn-delete:hover {
+      background: rgba(255, 68, 68, 0.2);
+      border-color: rgba(255, 68, 68, 0.4);
+    }
+
+    .batch-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-batch {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      background: rgba(0, 102, 204, 0.1);
+      color: #0066cc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+    }
+
+    .btn-batch:hover {
+      background: rgba(0, 102, 204, 0.2);
+      border-color: rgba(0, 102, 204, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 102, 204, 0.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 14px 20px;
+      border-radius: 2px;
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      border-left: 3px solid #0066cc;
+      box-shadow: 0 8px 24px rgba(0, 102, 204, 0.2);
+      animation: slideIn 0.3s ease-out;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast.error {
+      border-left-color: #ff4444;
+      border-color: rgba(255, 68, 68, 0.3);
+    }
+
+    .toast.warning {
+      border-left-color: #ff8800;
+      border-color: rgba(255, 136, 0, 0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(420px);
+        opacity: 0;
+      }
+    }
+
+    .toast.hide {
+      animation: slideOut 0.3s ease-out forwards;
+    }
+
+    #copyBuffer {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+    }
+
+    @media (max-width: 640px) {
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <textarea id="copyBuffer"></textarea>
+
+  <div class="header">
+    <h1>展厅风格 | 企业文化墙设计提示词生成器</h1>
+    <p class="subtitle">融合博物馆质感、沉浸式体验、视觉冲击与专业展示的展厅级文化墙设计</p>
+    <div class="feature-badge">✓ 20组独特方案 | 专业级提示词</div>
+  </div>
+
+  <div class="input-section">
+    <div class="input-wrap">
+      <div class="input-group">
+        <div class="form-control">
+          <label class="form-label" for="industryInput">企业或机构行业</label>
+          <input
+            id="industryInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：科技企业、制造业、能源企业、汽车品牌、文化机构"
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="form-label" for="themeInput">文化墙主题</label>
+          <input
+            id="themeInput"
+            class="input-box"
+            type="text"
+            placeholder="例如：企业发展历程、品牌故事、技术创新、成就展示"
+            maxlength="100"
+          />
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label class="form-label" for="contentInput">内文内容</label>
+        <textarea
+          id="contentInput"
+          class="input-textarea"
+          placeholder="输入文化墙内容（品牌历程、核心产品、技术创新、荣誉成就、企业文化、未来愿景等）"
+          maxlength="500"
+        ></textarea>
+        <div class="char-count">
+          <span id="charCount">0</span> / 500 字符
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="generateBtn" class="btn btn-primary" onclick="app.generate()">
+          <span>⚡</span> 生成20组提示词
+        </button>
+        <button id="clearBtn" class="btn btn-secondary" onclick="app.clear()" style="display:none;">
+          清除
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div id="resultWrap"></div>
+  </div>
+
+  <script>
+    // ===== 展厅风格企业文化墙设计配置（完整版） =====
+    const designConfigs = {
+      layoutStyles: [
+        "采用展厅中心焦点布局，企业名称与核心展示内容精准居中突出为视觉焦点，周围通过分层结构逐级展现详细信息，强调视觉焦点与空间流动的完整展示体验",
+        "横向时间线叙事布局，左侧展示企业历史发展阶段，中间展示现在成就，右侧展示未来愿景，营造完整叙事与时间维度的展览体验",
+        "竖向递进式纵深布局，从上到下展现企业发展阶段，每层代表不同时期或产品线，强调历程感与纵向深度的专业展示",
+        "分块模块化独立布局，将展示内容分为4-6个独立展区，各块通过色彩与灯光视觉关联，展现空间的组织性与专业感",
+        "中心对称展厅权威布局，企业核心品牌标识居中，两侧严格对称展示核心产品与成就，强调品牌的权威地位与视觉均衡",
+        "螺旋上升创新布局，信息按螺旋形递进展示，象征企业的持续创新与不断发展的上升轨迹与未来方向",
+        "开放式自由流线沉浸布局，内容分散但相互关联，观众可自由选择观看路径，强调沉浸式体验与探索的自由度",
+        "封闭式环形包围展示布局，内容环绕四周展示，观众在中心环顾四周，形成完整的信息包围感与视觉集中",
+        "对角线动势流动布局，内容沿对角线精妙排列，增强视觉的流动感与展厅的动态表现力",
+        "严格网格精确秩序布局，内容按精确网格排列，强调秩序感与专业的展示逻辑与规范性",
+        "金字塔式权重层级布局，最重要信息顶端突出，逐层向下细化说明，强调信息的优先级与视觉焦点的权重",
+        "扇形辐射向心布局，信息从中心品牌向外辐射展开，强调中心焦点与周围元素的视觉吸引与关联",
+        "Z字形引导动线布局，引导观众按Z形路线观看展示，组织清晰的视觉动线与展示序列的逻辑性",
+        "浮岛式分散独立布局，多个独立展示岛屿分散分布空间，各自成为独立体系但整体协调统一，强调多元展示与空间利用",
+        "堆叠式纵深立体布局，前景、中景、背景分层堆叠排列，创造视觉的纵深感与展厅的立体感与空间感",
+        "主轴线对称壮阔布局，清晰的主轴居中贯穿，两侧完全对称展示相关内容，营造对称的秩序美与空间的宏大感",
+        "波浪形律动韵律布局，内容呈波浪形起伏排列，增强视觉的韵律感与展厅的生动感与节奏感",
+        "树形分枝体系布局，主干为品牌核心故事，分枝为各产品线与业务板块，强调品牌体系的完整性与逻辑性",
+        "城市规划式区域布局，规划如建筑般的区域划分，各区域有机连接，展现企业像城市般的体量与复杂的生态系统",
+        "自然山水式流畅布局，信息如山水般自然铺排，营造宏大且自然和谐的展览气象与视觉舒适感"
+      ],
+
+      exhibitionElements: [
+        "运用大尺度品牌标识与企业形象设计，占据视觉焦点，强调品牌的权威地位与视觉识别的唯一性",
+        "采用时间线与里程碑设计元素，清晰展现企业发展的各个关键节点与成就，强调历史的积累与进步",
+        "融合产品展示与互动体验区设计，强调产品特性与用户参与的双向体验与深度互动",
+        "运用数据可视化与信息图表设计，以科技感展现企业的数据成就与发展指标",
+        "采用荣誉墙与奖项展示设计，突出企业的品质认可与行业地位的权威体现",
+        "融合视频多媒体播放区设计，营造沉浸式的视听体验与品牌叙事的完整呈现",
+        "运用3D立体造型与产品模型展示，展现产品形态与企业形象的立体质感与触感",
+        "采用光影装置艺术设计，创造视觉上的冲击感与空间的艺术表现力与美学价值",
+        "融合互动触摸屏与数字展示系统，连接观众与品牌的深度互动与信息查询",
+        "运用企业文化与价值观展示墙，传达企业精神与理念的核心与精神内核",
+        "采用供应链与产业生态展示设计，展现企业在行业中的位置、贡献与生态影响",
+        "融合创新研发成果展示，突出企业的技术创新能力与研发实力与未来方向",
+        "运用团队文化与员工风采展示，展现企业的人文精神与团队力量与凝聚力",
+        "采用国际化与全球影响力展示，强调企业的国际竞争力与全球视野与国际地位",
+        "融合可持续发展与社会责任展示，传达企业的价值观与社会担当与环保理念",
+        "运用未来愿景与战略规划展示，展现企业的发展方向与长期目标与前瞻性规划",
+        "采用客户见证与品牌故事展示，通过真实案例强化品牌信任力与客户认可度",
+        "融合专利与知识产权展示设计，突出企业的核心竞争力与创新底蕴与知识积累",
+        "运用行业排名与市场地位展示，强化企业的领先地位与行业影响与市场认可",
+        "采用企业文化与发展故事的完整叙事线设计，营造连贯的品牌故事体验与情感共鸣"
+      ],
+
+      colorPalettes: [
+        "采用深空灰与纯黑的专业高端搭配，配合科技蓝精准点缀，展现高端展厅的专业质感与现代感",
+        "以纯白为主调基础，配合深灰与科技蓝的理性组合，营造明亮专业的展示空间与视觉纯净",
+        "运用高级黑与金属银的经典组合，展现展厅的高端品质与工业美学的完美融合",
+        "采用深蓝与科技浅蓝的精致渐变，强调科技感与专业的视觉表现与未来感",
+        "融合灰白与科技橙的对比组合，营造专业中带有温度与活力的展示空间",
+        "运用黑色为基础，配合全属银与焦光色点缀，展现工业质感与高级感的统一",
+        "采用暗灰与亮白的精准对比，强调信息的清晰度与展示的专业感与可读性",
+        "融合深灰与绿色科技色的创新组合，展现智能与创新的视觉特征与科技属性",
+        "运用纯黑与红色科技色的激进搭配，强调能量与创新的视觉冲击与品牌活力",
+        "采用灰色系列的多层次递进，展现专业的视觉层级与秩序感与信息优先级",
+        "融合黑色背景与金属质感的高级组合，强调高端与专业的品质感与视觉品味",
+        "运用蓝黑色基调，配合浅蓝与白色的冷静组合，营造理性专业的展示气氛",
+        "采用深灰与科技紫的前卫搭配，展现创新与前沿的视觉特征与品牌魅力",
+        "融合黑色背景与金色精细点缀，强调展厅的高级感与品质表现与奢华气息",
+        "运用灰白的中间色，配合科技蓝的精准强调，营造平衡的专业感与视觉舒适",
+        "采用多层灰度的精妙搭配，展现展厅的视觉层级与信息优先级的清晰表达",
+        "融合暗色背景与科技彩色的数据美学，强调信息的可视化与展示的艺术性",
+        "运用中性色为基础，配合行业特色色彩的精选组合，体现专业与行业特征",
+        "采用黑灰与金属色的工业美学，展现制造业与工业设计的品质与实力",
+        "融合专业灰色系与品牌主色的和谐搭配，强化品牌识别与展厅统一感与视觉一致"
+      ],
+
+      materialsAndCrafts: [
+        "使用拉丝不锈钢框架与背景装饰，展现高级质感与金属的专业气息与工业美学",
+        "采用烤漆玻璃面板及多层透光表现，营造透光与现代的视觉效果与空间通透感",
+        "运用软膜灯箱技术精心设计，创造均匀发光与沉浸式的展示环境与视觉包裹",
+        "融合亚克力透光板与立体造型，展现半透明与层次感的视觉美学与空间深度",
+        "采用立体浮雕与精细雕刻设计，增加展示的触觉维度与视觉冲击与艺术价值",
+        "运用UV平板打印工艺专业表现，展现色彩鲜艳与细节精美的印刷质量",
+        "融合艺术微膜材料与纹理设计，创造独特的视觉纹理与质感表现与艺术感",
+        "采用金属蚀刻工艺精心呈现，展现精细的工艺细节与高级感与手工美学",
+        "运用吸音板材料与功能性设计，兼具美观与功能的专业考量与空间优化",
+        "融合成品展板系统与标准化方案，营造规范与专业的展示标准与可复制性",
+        "采用发光字与LED灯光字装置，强调品牌标识的视觉冲击与夜间展示效果",
+        "运用轨道灯系统的精确照射，灵活照射与强调展示重点的专业照明设计",
+        "融合多媒体屏幕集成与数字展示，展现数字化与互动的展示方式与科技属性",
+        "采用铝合金框架系统设计，展现轻盈与坚固的结构美与工业设计品质",
+        "运用织物背景材料与柔和质感，营造柔和与高级的展示氛围与视觉温度",
+        "融合玻璃镜面材料与反射效果，创造反射与深度的视觉效果与空间延伸感",
+        "采用陶瓷与高端石材面板，展现自然与高级的质感与品质感的呈现",
+        "运用复合装饰面板的有机组合，展现多元材质的有机融合与视觉丰富性",
+        "融合钢结构与木质元素的对比，表现工业与人文的对话与现代与传统的融合",
+        "采用定制化展示系统与模块化方案，实现专业与灵活的展示需求与可持续更新"
+      ],
+
+      lightingDesigns: [
+        "采用轨道灯系统的精准照射方案，强调展示重点与视觉焦点的精确控制与方向性",
+        "运用背光灯箱技术的均匀发光设计，创造均匀发光与沉浸式的光环境与视觉包裹",
+        "融合LED线条灯的精细勾勒，精妙勾勒结构线条与强调空间几何的视觉引导",
+        "采用顶部间接照明的宽敞设计，营造宽敞与高端的展厅气氛与视觉通透感",
+        "运用聚焦灯光的权威强调，突出品牌标识与核心信息的视觉焦点与权威性",
+        "融合色温可调照明系统，适应不同展示需求与时段的灵活照明方案",
+        "采用分层照明的纵深设计，展现内容的纵深感与层级感的视觉优化",
+        "运用投影灯光效果的动态表现，营造动态与沉浸的展示体验与视觉冲击",
+        "融合低角度照明的质感强调，强调产品与展品的立体质感与材料特性",
+        "采用无频闪LED的健康标准，保护视觉健康与展示品质的双重保障",
+        "运用冷色光的科技强调，强调科技感与创新的视觉特征与现代感",
+        "融合暖光点缀的人文温度，增加展厅的人文温度与亲近感与视觉舒适",
+        "采用多色光组合的艺术表现，创造视觉的丰富与艺术表现的多元性",
+        "运用光影投射的戏剧效果，增强展示的戏剧感与吸引力与视觉冲击",
+        "融合反射与透射光的复杂美感，创造视觉的复杂美感与空间的深度感",
+        "采用均匀照明与重点照明的分层，优化信息呈现与视觉优先级的清晰表达",
+        "运用隐藏光源的简洁设计，营造简洁与专业的视觉感与光影神秘感",
+        "融合脉动与渐变灯光的叙事表现，强调时间线与发展历程的视觉连贯性",
+        "采用高显色指数照明的真实还原，真实还原色彩与展品特征的精准展示",
+        "运用照度分布的流线引导，引导观众的视觉流动与展览动线的自然性"
+      ],
+
+      typography: [
+        "企业名称采用大尺度专业字体设计，占据视觉焦点区域，彰显品牌的权威地位与视觉识别的唯一性",
+        "主题标题用强有力的无衬线字体强调，体现展厅的主题与视觉冲击力的完整表现",
+        "标题与正文字号比例精确为8:2，层级清晰的专业信息传达与视觉指引",
+        "企业名称置于明亮背景或发光效果框架内，强调品牌的视觉突出与空间焦点",
+        "采用国际化通用无衬线字体，强调专业与现代的视觉特征与国际化品质",
+        "标题加强光或深色阴影效果强调，提升视觉的冲击力与立体感与记忆度",
+        "正文采用左对齐的专业排版，营造清晰的阅读秩序与信息流的逻辑性",
+        "关键信息用对比色彩或灯光突出强调，提升视觉的层级与记忆与理解深度",
+        "采用竖向与横向的混排设计，强调信息的多维度与丰富性与展示完整性",
+        "标题与副标题用不同字重与大小精准区分，强调层级关系与视觉秩序感",
+        "使用专业的排版标准与精确行距，营造展厅风格的秩序感与规范性",
+        "采用分块式信息独立排列，强调各模块的独立性与关联的有机连接",
+        "标题加框线或背景色块强调，明确视觉焦点与信息分区的清晰划分",
+        "正文行间距精准控制约1.6倍字号，营造专业感与易读性的完美平衡",
+        "采用数字与中文的混排设计，强调信息的完整性与专业表达的准确性",
+        "关键词用特殊色彩或背景标注，提升信息的可读性与理解效率与视觉吸引",
+        "企业名称与核心信息上下呼应设计，形成视觉的整体统一与记忆强化",
+        "采用时间线字体排列设计，强调历程感与发展轨迹的视觉连贯性",
+        "文字配合数据图表与信息图表，增加信息的视觉化表现与可理解性",
+        "标题用展厅级别的排版强调设计，权威与专业的完美结合与视觉品质"
+      ]
+    };
+
+    // ===== 复制管理器 =====
+    const copyManager = {
+      async useClipboardAPI(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          console.warn('Clipboard API failed:', err);
+          return false;
+        }
+      },
+
+      useExecCommand(text) {
+        try {
+          const textarea = document.getElementById('copyBuffer');
+          textarea.value = text;
+          textarea.select();
+          textarea.setSelectionRange(0, text.length);
+          const success = document.execCommand('copy');
+          textarea.value = '';
+          return success;
+        } catch (err) {
+          console.warn('ExecCommand failed:', err);
+          return false;
+        }
+      },
+
+      showManualCopy(text) {
+        const textarea = document.getElementById('copyBuffer');
+        textarea.value = text;
+        textarea.select();
+        textarea.setSelectionRange(0, text.length);
+        
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textarea);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        
+        return true;
+      },
+
+      async copy(text) {
+        const apiSuccess = await this.useClipboardAPI(text);
+        if (apiSuccess) {
+          return { success: true, method: 'clipboard-api' };
+        }
+
+        const execSuccess = this.useExecCommand(text);
+        if (execSuccess) {
+          return { success: true, method: 'exec-command' };
+        }
+
+        this.showManualCopy(text);
+        return { success: false, method: 'manual', needsHelp: true };
+      }
+    };
+
+    // ===== 应用主程序 =====
+    const app = {
+      prompts: [],
+
+      validate() {
+        const industry = this.trim('industryInput');
+        const theme = this.trim('themeInput');
+        const content = this.trim('contentInput');
+
+        if (!industry) {
+          this.toast('请输入企业或机构行业', 'error');
+          return false;
+        }
+        if (!theme) {
+          this.toast('请输入文化墙主题', 'error');
+          return false;
+        }
+        if (!content) {
+          this.toast('请输入内文内容', 'error');
+          return false;
+        }
+        return true;
+      },
+
+      generate() {
+        if (!this.validate()) return;
+
+        const btn = document.getElementById('generateBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+        setTimeout(() => {
+          const industry = this.trim('industryInput');
+          const theme = this.trim('themeInput');
+          const content = this.trim('contentInput');
+
+          this.prompts = this.buildPrompts(industry, theme, content);
+          this.render();
+
+          btn.disabled = false;
+          btn.innerHTML = '<span>⚡</span> 生成20组提示词';
+          document.getElementById('clearBtn').style.display = 'inline-flex';
+
+          this.toast('✓ 已成功生成20组专业级提示词');
+        }, 400);
+      },
+
+      buildPrompts(industry, theme, content) {
+        const prompts = [];
+
+        for (let i = 0; i < 20; i++) {
+          const layout = designConfigs.layoutStyles[i % designConfigs.layoutStyles.length];
+          const elements = designConfigs.exhibitionElements[i % designConfigs.exhibitionElements.length];
+          const color = designConfigs.colorPalettes[i % designConfigs.colorPalettes.length];
+          const materials = designConfigs.materialsAndCrafts[i % designConfigs.materialsAndCrafts.length];
+          const lighting = designConfigs.lightingDesigns[i % designConfigs.lightingDesigns.length];
+          const typography = designConfigs.typography[i % designConfigs.typography.length];
+
+          const prompt = `企业展厅、品牌体验馆或产业示范中心等专业展示空间中，${industry}的${theme}展厅风格企业文化墙，${layout}。${elements}。色彩采用${color}。${materials}。灯光设计：${lighting}。文字排版与视觉层级设计：${typography}。内文内容为：${content}。整体设计强调叙事逻辑、视觉冲击、层次递进与沉浸体验的完美融合，融合博物馆级的专业展示效果，展现企业的品牌影响力与行业地位。方正规则的平面墙体，位于真实专业的室内展厅空间的视觉焦点。正视角拍摄，镜头与文化墙保持垂直，整面文化墙完整出现在画面中，比例端正。所有文字为清晰可读的简体中文，内容真实可落地施工。文化墙正面完全展示。`;
+
+          prompts.push(prompt);
+        }
+
+        return prompts;
+      },
+
+      render() {
+        const wrap = document.getElementById('resultWrap');
+        wrap.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'result-header';
+        header.innerHTML = `
+          <div class="result-title">
+            生成结果
+            <span class="result-count">${this.prompts.length} 组提示词</span>
+          </div>
+        `;
+        wrap.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'result-grid';
+
+        this.prompts.forEach((prompt, idx) => {
+          const item = document.createElement('div');
+          item.className = 'result-item';
+          item.dataset.index = idx;
+
+          item.innerHTML = `
+            <div class="result-number">
+              提示词 ${idx + 1}
+            </div>
+            <div class="result-text">${this.escape(prompt)}</div>
+            <div class="result-actions">
+              <button class="btn-copy" onclick="app.copySingle(${idx})">复制</button>
+              <button class="btn-delete" onclick="app.delete(${idx})">删除</button>
+            </div>
+          `;
+
+          grid.appendChild(item);
+        });
+
+        wrap.appendChild(grid);
+
+        const batch = document.createElement('div');
+        batch.className = 'batch-actions';
+        batch.innerHTML = `
+          <button class="btn-batch" onclick="app.copyAll()">复制全部20组</button>
+          <button class="btn-batch" onclick="app.exportTxt()">导出为文本</button>
+          <button class="btn-batch" onclick="app.clearResults()">清空结果</button>
+        `;
+        wrap.appendChild(batch);
+      },
+
+      async copySingle(idx) {
+        const btns = document.querySelectorAll('.btn-copy');
+        const btn = btns[idx];
+        btn.disabled = true;
+        
+        const result = await copyManager.copy(this.prompts[idx]);
+        
+        if (result.success) {
+          btn.classList.add('copied');
+          btn.textContent = '已复制';
+          this.toast('✓ 复制成功');
+          
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.innerHTML = '复制';
+            btn.disabled = false;
+          }, 2000);
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制', 'warning');
+          btn.innerHTML = '已选中';
+          btn.disabled = false;
+          
+          setTimeout(() => {
+            btn.innerHTML = '复制';
+          }, 3000);
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+          btn.disabled = false;
+        }
+      },
+
+      async copyAll() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}`).join('\n\n');
+        const result = await copyManager.copy(text);
+        
+        if (result.success) {
+          this.toast('✓ 已复制全部20组提示词');
+        } else if (result.needsHelp) {
+          this.toast('✓ 文本已选中，按 Ctrl+C 复制全部', 'warning');
+        } else {
+          this.toast('复制失败，请使用导出功能', 'error');
+        }
+      },
+
+      exportTxt() {
+        const text = this.prompts.map((p, i) => `【提示词${i + 1}】\n${p}\n`).join('\n');
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `展厅风格企业文化墙提示词_${Date.now()}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        this.toast('✓ 文件已下载');
+      },
+
+      delete(idx) {
+        this.prompts.splice(idx, 1);
+        this.render();
+        this.toast('已删除该提示词');
+      },
+
+      clearResults() {
+        if (confirm('确认要清空所有结果吗？')) {
+          this.prompts = [];
+          document.getElementById('resultWrap').innerHTML = '';
+          this.toast('已清空所有结果');
+        }
+      },
+
+      clear() {
+        document.getElementById('industryInput').value = '';
+        document.getElementById('themeInput').value = '';
+        document.getElementById('contentInput').value = '';
+        document.getElementById('charCount').textContent = '0';
+        document.getElementById('clearBtn').style.display = 'none';
+        this.prompts = [];
+        document.getElementById('resultWrap').innerHTML = '';
+      },
+
+      trim(id) {
+        return document.getElementById(id).value.trim().replace(/\s+/g, ' ');
+      },
+
+      escape(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      },
+
+      toast(msg, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
+        toast.textContent = msg;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('hide');
+          setTimeout(() => document.body.removeChild(toast), 300);
+        }, 3000);
+      }
+    };
+
+    document.getElementById('contentInput').addEventListener('input', (e) => {
+      document.getElementById('charCount').textContent = e.target.value.length;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') app.generate();
+    });
+  </script>
+</body>
+</html>
